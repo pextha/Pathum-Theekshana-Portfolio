@@ -1,0 +1,131 @@
+/* ============================================
+   Scroll Animation System
+   All animations replay on every scroll up/down
+   ============================================ */
+
+/* Base hidden state for animated elements */
+.scroll-animate {
+    opacity: 0;
+    transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+                transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    will-change: opacity, transform;
+}
+
+/* Fade Up */
+.scroll-animate.fade-up {
+    transform: translateY(60px);
+}
+.scroll-animate.fade-up.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Fade Down */
+.scroll-animate.fade-down {
+    transform: translateY(-60px);
+}
+.scroll-animate.fade-down.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Fade Left */
+.scroll-animate.fade-left {
+    transform: translateX(-80px);
+}
+.scroll-animate.fade-left.is-visible {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+/* Fade Right */
+.scroll-animate.fade-right {
+    transform: translateX(80px);
+}
+.scroll-animate.fade-right.is-visible {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+/* Scale Up */
+.scroll-animate.scale-up {
+    transform: scale(0.85);
+}
+.scroll-animate.scale-up.is-visible {
+    opacity: 1;
+    transform: scale(1);
+}
+
+/* Blur In */
+.scroll-animate.blur-in {
+    filter: blur(12px);
+    transform: translateY(30px);
+}
+.scroll-animate.blur-in.is-visible {
+    opacity: 1;
+    filter: blur(0);
+    transform: translateY(0);
+}
+
+/* Rotate In */
+.scroll-animate.rotate-in {
+    transform: rotate(-5deg) translateY(40px);
+}
+.scroll-animate.rotate-in.is-visible {
+    opacity: 1;
+    transform: rotate(0deg) translateY(0);
+}
+
+/* Staggered children - add delays */
+.stagger-children > .scroll-animate:nth-child(1) { transition-delay: 0s; }
+.stagger-children > .scroll-animate:nth-child(2) { transition-delay: 0.1s; }
+.stagger-children > .scroll-animate:nth-child(3) { transition-delay: 0.2s; }
+.stagger-children > .scroll-animate:nth-child(4) { transition-delay: 0.3s; }
+.stagger-children > .scroll-animate:nth-child(5) { transition-delay: 0.4s; }
+.stagger-children > .scroll-animate:nth-child(6) { transition-delay: 0.5s; }
+.stagger-children > .scroll-animate:nth-child(7) { transition-delay: 0.6s; }
+.stagger-children > .scroll-animate:nth-child(8) { transition-delay: 0.7s; }
+
+/* Slide up with clip */
+.scroll-animate.clip-up {
+    clip-path: inset(100% 0 0 0);
+    transform: translateY(20px);
+}
+.scroll-animate.clip-up.is-visible {
+    opacity: 1;
+    clip-path: inset(0 0 0 0);
+    transform: translateY(0);
+}
+
+/* Glide in from bottom with elastic feel */
+.scroll-animate.glide-up {
+    transform: translateY(100px);
+}
+.scroll-animate.glide-up.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+    transition: opacity 0.6s cubic-bezier(0.34, 1.56, 0.64, 1),
+                transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* Custom delay utility classes */
+.delay-100 { transition-delay: 0.1s !important; }
+.delay-200 { transition-delay: 0.2s !important; }
+.delay-300 { transition-delay: 0.3s !important; }
+.delay-400 { transition-delay: 0.4s !important; }
+.delay-500 { transition-delay: 0.5s !important; }
+.delay-600 { transition-delay: 0.6s !important; }
+
+/* Duration modifiers */
+.duration-fast { transition-duration: 0.4s !important; }
+.duration-slow { transition-duration: 1.2s !important; }
+
+/* Reduce motion for accessibility */
+@media (prefers-reduced-motion: reduce) {
+    .scroll-animate {
+        transition-duration: 0.01s !important;
+        transform: none !important;
+        filter: none !important;
+        clip-path: none !important;
+    }
+}
